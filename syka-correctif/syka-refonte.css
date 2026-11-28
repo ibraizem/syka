@@ -667,4 +667,16 @@ img.syka-photo-recadrage-source {
     transition-duration: .01ms !important;
   }
 }
+/* NAVBAR DESKTOP : titres plus lisibles */
+@media (min-width: 1101px) {
+  .primary-nav a {
+    font-size: 14px !important;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  .primary-nav {
+    gap: clamp(18px, 2vw, 30px);
+  }
+}
 
