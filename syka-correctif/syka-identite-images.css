@@ -1,53 +1,314 @@
-/* SYKA · logo officiel complet et vrais fichiers photo recadrés · 20/10/2026.
-   À charger APRÈS les styles actuels et après syka-ui-v2.css.
-   Le français, l'anglais, les destinations et le numéro WhatsApp sont inchangés. */
-:root { --header: 148px; }
-.site-header { height: var(--header); }
-.header-inner { gap: 24px; min-width: 0; }
-.site-header .brand.syka-brand-officiel { display:flex; align-items:center; justify-content:center; flex:none; gap:0; padding:7px 0; }
-.site-header .brand.syka-brand-officiel > img { display:block; width:150px; height:auto; max-width:none; object-fit:contain; padding:0; border:0; margin:0; }
-.site-header .brand.syka-brand-officiel > span { display:none; }
-.primary-nav { gap:clamp(24px, 2.7vw, 44px); margin-inline:auto; }
-.primary-nav a { font-size:20px; line-height:1.4; font-weight:500; white-space:nowrap; }
-.header-contact { flex:none; }
-.header-contact span { display:none; }
-.header-contact svg { width:23px; height:23px; }
-.syka-language-switcher button { font-size:16px; min-width:40px; }
 
-/* Les liserés étaient DANS les photos. Les fichiers fournis sont déjà découpés.
-   Aucun zoom généralisé, aucune image synthétique, aucun recadrage par canvas. */
-.collection-montage figure { overflow:hidden; padding:0!important; border:0!important; box-shadow:none!important; background:var(--copper-dark,#794a31); }
-.collection-montage figure > img { display:block; width:100%; height:100%; object-fit:cover; padding:0!important; margin:0!important; border:0!important; box-shadow:none!important; }
-img.syka-photo-recadrage-source { padding:0!important; border:0!important; box-shadow:none!important; transform:none!important; }
+/* ==========================================================
+   SYKA — IDENTITÉ VISUELLE ET NAVIGATION
+   Version corrigée — 28/11/2026
+
+   À charger après les styles principaux du site.
+   Préserve les corrections des photographies.
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. EN-TÊTE — VERSION ORDINATEUR
+   ---------------------------------------------------------- */
+
+:root {
+  --header: 100px;
+}
+
+.site-header {
+  height: var(--header);
+}
+
+.header-inner {
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Logo officiel */
+.site-header .brand.syka-brand-officiel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 0;
+  padding: 4px 0;
+  margin: 0;
+}
+
+.site-header .brand.syka-brand-officiel > img {
+  display: block;
+  width: 105px;
+  height: auto;
+  max-width: 105px;
+  object-fit: contain;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+.site-header .brand.syka-brand-officiel > span {
+  display: none;
+}
+
+
+/* ----------------------------------------------------------
+   2. NAVIGATION — VERSION ORDINATEUR
+   ---------------------------------------------------------- */
+
+.menu-toggle {
+  display: none;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 1.6vw, 25px);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.primary-nav a {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.header-contact {
+  flex: 0 0 auto;
+}
+
+.header-contact span {
+  display: none;
+}
+
+.header-contact svg {
+  width: 21px;
+  height: 21px;
+}
+
+.syka-language-switcher button {
+  font-size: 14px;
+  min-width: 34px;
+}
+
+
+/* ----------------------------------------------------------
+   3. ÉCRANS INTERMÉDIAIRES
+   ---------------------------------------------------------- */
+
+@media (min-width: 1101px) and (max-width: 1279px) {
+
+  :root {
+    --header: 92px;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  .site-header .brand.syka-brand-officiel > img {
+    width: 95px;
+    max-width: 95px;
+  }
+
+  .primary-nav {
+    gap: 14px;
+  }
+
+  .primary-nav a {
+    font-size: 14px;
+  }
+
+  .header-contact svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   4. TABLETTES ET MOBILES
+   ---------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+
+  :root {
+    --header: 82px;
+  }
+
+  .site-header {
+    height: var(--header);
+    position: relative;
+    z-index: 1000;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: var(--header);
+  }
+
+  /* Logo mobile */
+  .site-header .brand.syka-brand-officiel {
+    margin-right: auto;
+    flex: 0 0 auto;
+  }
+
+  .site-header .brand.syka-brand-officiel > img {
+    width: 90px;
+    max-width: 90px;
+    height: auto;
+  }
+
+  /* Masquer le contact dans l'en-tête mobile */
+  .header-contact {
+    display: none;
+  }
+
+  /* Bouton MENU */
+  .menu-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    margin-left: auto;
+    position: relative;
+    z-index: 1002;
+    color: var(--ink);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* Menu fermé par défaut */
+  .primary-nav {
+    display: none !important;
+    position: absolute;
+    top: var(--header);
+    left: 0;
+    right: 0;
+    z-index: 1001;
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 14px var(--gutter, 24px) 24px;
+
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+
+    background: var(--paper, #f4efe7);
+    box-shadow: 0 12px 22px #30211812;
+  }
+
+  /* Menu ouvert */
+  .primary-nav.is-open {
+    display: flex !important;
+  }
+
+  .primary-nav a {
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    font: 400 23px/1.35 var(--serif);
+    white-space: normal;
+  }
+
+  .syka-language-switcher button {
+    font-size: 15px;
+    min-width: 36px;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   5. PETITS MOBILES
+   ---------------------------------------------------------- */
+
+@media (max-width: 360px) {
+
+  :root {
+    --header: 76px;
+  }
+
+  .site-header .brand.syka-brand-officiel > img {
+    width: 82px;
+    max-width: 82px;
+  }
+
+  .header-inner {
+    gap: 10px;
+  }
+
+  .menu-label {
+    display: none;
+  }
+
+  .menu-toggle {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  .primary-nav {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   6. CORRECTION DES PHOTOGRAPHIES
+   ---------------------------------------------------------- */
+
+/* Suppression des cadres autour des photos */
+.collection-montage figure {
+  overflow: hidden;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: var(--copper-dark, #794a31);
+}
+
+/* Images du montage */
+.collection-montage figure > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Images recadrées fournies */
+img.syka-photo-recadrage-source {
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Images dans les fiches et fenêtres de détail */
 [data-art] img.syka-photo-recadrage-source,
-.dialog-art img.syka-photo-recadrage-source { width:100%!important; height:100%!important; max-width:none!important; object-fit:cover!important; }
+.dialog-art img.syka-photo-recadrage-source {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+}
 
-@media (min-width:1101px) and (max-width:1279px) {
- :root { --header:138px; }
- .site-header .brand.syka-brand-officiel > img { width:138px; }
- .header-inner { gap:18px; }
- .primary-nav { gap:24px; }
- .primary-nav a { font-size:19px; }
+/* Position du deuxième visuel du montage */
+.collection-montage figure:nth-child(2)
+img.syka-photo-recadrage-source {
+  object-position: 50% 65%;
 }
-/* Ne pas rapetisser les intitulés pour les forcer sur tablette : ouvrir le menu. */
-@media (max-width:1100px) {
- :root { --header:112px; }
- .header-inner { gap:12px; }
- .site-header .brand.syka-brand-officiel { margin-right:auto; }
- .site-header .brand.syka-brand-officiel > img { width:110px; }
- .header-contact { display:none; }
- .menu-toggle { display:flex; align-items:center; gap:10px; min-height:44px; padding:10px 0 10px 8px; font-size:12px; color:var(--ink); }
- .primary-nav { display:none; position:absolute; top:var(--header); left:0; right:0; background:var(--paper); flex-direction:column; align-items:stretch; margin:0; padding:20px var(--gutter) 28px; gap:0; box-shadow:0 12px 22px #30211812; }
- .primary-nav.is-open { display:flex; }
- .primary-nav a { font:400 29px/1.4 var(--serif); padding-block:12px; white-space:normal; }
- .syka-language-switcher button { font-size:15px; min-width:36px; }
-}
-@media (max-width:360px) {
- :root { --header:104px; }
- .site-header .brand.syka-brand-officiel > img { width:100px; }
- .header-inner { gap:10px; }
- .menu-label { display:none; }
- .menu-toggle { min-width:44px; justify-content:flex-end; }
-}
-/* Après retrait du cadre, conserver les deux pendentifs entièrement dans le bandeau. */
-.collection-montage figure:nth-child(2) img.syka-photo-recadrage-source { object-position:50% 65%; }
