@@ -318,10 +318,6 @@ body {
    8. NAVBAR TABLETTES ET MOBILES
    ========================================================== */
 
-/* ==========================================================
-   8. NAVBAR TABLETTES ET MOBILES
-   ========================================================== */
-
 @media (max-width: 1100px) {
 
   :root {
@@ -332,7 +328,7 @@ body {
   .site-header {
     position: sticky !important;
     top: 0;
-    height: var(--header) !important;
+    height: var(--header);
     z-index: 1000;
   }
 
@@ -341,9 +337,6 @@ body {
     min-height: var(--header);
     gap: 12px;
   }
-
-}
-
   /* Logo mobile */
 
   .site-header .brand {
