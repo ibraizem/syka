@@ -285,12 +285,6 @@ body {
 
   fill: currentColor;
   filter: none; 
-
-  object-fit: contain;
-
-  transition:
-    background var(--transition),
-    transform var(--transition);
 }
 
 .site-header .header-contact:hover {
