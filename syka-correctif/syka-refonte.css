@@ -94,7 +94,7 @@ body.menu-open {
 }
 
 .section {
-  padding-block: clamp(80px, 9vw, 140px);
+  padding-block: clamp(56px, 6vw, 96px);
 }
 
 
@@ -104,7 +104,7 @@ body.menu-open {
 
 .section-heading {
   gap: 35px;
-  margin-bottom: clamp(40px, 5vw, 70px);
+  margin-bottom: clamp(32px, 3.5vw, 52px);
 }
 
 /* Aucune couleur imposée ici : chaque titre garde la couleur
@@ -835,7 +835,7 @@ img.syka-photo-recadrage-source {
   }
 
   .section {
-    padding-block: 90px;
+    padding-block: 72px;
   }
 
   .hero {
@@ -843,7 +843,7 @@ img.syka-photo-recadrage-source {
   }
 
   .section-heading {
-    margin-bottom: 44px;
+    margin-bottom: 36px;
   }
 }
 
@@ -859,11 +859,11 @@ img.syka-photo-recadrage-source {
   }
 
   .section {
-    padding-block: 72px;
+    padding-block: 56px;
   }
 
   .section-heading {
-    margin-bottom: 36px;
+    margin-bottom: 30px;
   }
 
   .section-title {
@@ -933,11 +933,11 @@ img.syka-photo-recadrage-source {
   }
 
   .section {
-    padding-block: 60px;
+    padding-block: 48px;
   }
 
   .section-heading {
-    margin-bottom: 30px;
+    margin-bottom: 26px;
   }
 
   .button {
