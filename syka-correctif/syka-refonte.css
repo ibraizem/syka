@@ -1,11 +1,8 @@
 
 /* ==========================================================
    SYKA — REFONTE GLOBALE
-   Version corrigée — 28/11/2026
-
-   Compatible avec le HTML existant :
-   .site-header .brand > img
-   À charger après les deux CSS existants.
+   Version 3 — NAVBAR, TYPOGRAPHIE ET FINITIONS
+   À charger après styles.css et syka-identite-images.css
    ========================================================== */
 
 
@@ -14,7 +11,7 @@
    ========================================================== */
 
 :root {
-  --header: 96px;
+  --header: 94px;
   --gutter: clamp(22px, 5vw, 76px);
 
   --paper: #f4efe7;
@@ -31,11 +28,14 @@
   --shadow-medium: 0 18px 50px rgba(48,33,24,.12);
 
   --transition: .25s ease;
+
+  --whatsapp: #25a85a;
+  --whatsapp-dark: #168747;
 }
 
 
 /* ==========================================================
-   1. BASE
+   1. BASE ET COHÉRENCE GRAPHIQUE
    ========================================================== */
 
 html {
@@ -79,7 +79,7 @@ body {
 
 
 /* ==========================================================
-   2. NAVBAR — STRUCTURE
+   2. NAVBAR — STRUCTURE GÉNÉRALE
    ========================================================== */
 
 .site-header {
@@ -89,7 +89,6 @@ body {
 
   width: 100%;
   height: var(--header);
-  min-height: var(--header);
 
   background: rgba(244,239,231,.97);
   border-bottom: 1px solid var(--hairline);
@@ -100,21 +99,18 @@ body {
 }
 
 .header-inner {
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-
   gap: clamp(12px, 2vw, 28px);
+  min-width: 0;
 }
 
 
 /* ==========================================================
-   3. LOGO — CORRECTION DU SÉLECTEUR
-   Important : fonctionne avec class="brand" seul.
+   3. LOGO SYKA
    ========================================================== */
 
 .site-header .brand {
@@ -123,23 +119,18 @@ body {
   justify-content: center;
 
   flex: 0 0 auto;
-  min-width: 0;
-
-  margin: 0;
   padding: 0;
+  margin: 0;
 }
 
-/* Logo, avec ou sans la classe syka-brand-officiel */
+.site-header .brand > img {
+  display: block;
 
-.site-header .brand > img,
-.site-header .brand.syka-brand-officiel > img {
-  display: block !important;
+  width: 105px;
+  max-width: 105px;
 
-  width: 112px !important;
-  max-width: 112px !important;
-
-  height: auto !important;
-  max-height: 68px;
+  height: auto;
+  max-height: 60px;
 
   object-fit: contain;
   object-position: center;
@@ -151,19 +142,18 @@ body {
 
 
 /* ==========================================================
-   4. NAVIGATION DESKTOP
+   4. MENU DESKTOP — TYPOGRAPHIE ET DESIGN
    ========================================================== */
 
 .primary-nav {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   flex: 1 1 auto;
   min-width: 0;
 
-  gap: clamp(10px, 1.35vw, 23px);
+  gap: clamp(12px, 1.45vw, 23px);
   margin-inline: auto;
 }
 
@@ -172,20 +162,27 @@ body {
 
   display: inline-flex;
   align-items: center;
+  justify-content: center;
 
-  padding-block: 12px;
+  padding: 12px 1px;
 
   color: var(--ink);
+
   font-family: Arial, Helvetica, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .35px;
 
-  font-size: clamp(12px, .95vw, 14px);
-  font-weight: 500;
-  letter-spacing: .25px;
-
+  line-height: 1.3;
   white-space: nowrap;
+  text-decoration: none;
 
-  transition: color var(--transition);
+  transition:
+    color var(--transition),
+    transform var(--transition);
 }
+
+/* Soulignement fin */
 
 .primary-nav a::after {
   content: "";
@@ -200,49 +197,121 @@ body {
   background: var(--copper);
 
   transform: scaleX(0);
-  transform-origin: left;
+  transform-origin: center;
 
-  transition: transform var(--transition);
+  transition: transform .28s ease;
 }
 
 .primary-nav a:hover,
-.primary-nav a[aria-current] {
+.primary-nav a[aria-current],
+.primary-nav a.active {
   color: var(--copper-dark);
 }
 
 .primary-nav a:hover::after,
-.primary-nav a[aria-current]::after {
+.primary-nav a[aria-current]::after,
+.primary-nav a.active::after {
   transform: scaleX(1);
+}
+
+.primary-nav a:hover {
+  transform: translateY(-1px);
 }
 
 
 /* ==========================================================
-   5. CONTACT ET LANGUE
+   5. CONTACT WHATSAPP — DESKTOP
    ========================================================== */
 
-.header-contact {
-  display: flex;
+/* Le contact reste visible même si l'ancien CSS le masquait */
+
+.site-header .header-contact {
+  display: inline-flex !important;
+
   align-items: center;
   justify-content: center;
 
   flex: 0 0 auto;
-  gap: 9px;
+  gap: 10px;
 
-  color: var(--copper-dark);
-  font-size: 10px;
-  letter-spacing: .8px;
+  padding: 7px 13px 7px 7px;
 
-  transition: color var(--transition);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .35px;
+  line-height: 1.2;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  border: 1px solid rgba(37,168,90,.25);
+  border-radius: 40px;
+
+  background: rgba(255,251,245,.65);
+
+  transition:
+    color var(--transition),
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
 }
 
-.header-contact:hover {
-  color: var(--chocolate);
+/* Réafficher le texte si l'ancien CSS le masquait */
+
+.site-header .header-contact span {
+  display: inline !important;
+  color: inherit;
 }
 
-.header-contact svg {
-  width: 20px;
-  height: 20px;
+/* Icône WhatsApp */
+
+.site-header .header-contact svg,
+.site-header .header-contact img {
+  display: block;
+
+  flex: 0 0 32px;
+
+  width: 32px !important;
+  height: 32px !important;
+
+  padding: 7px;
+
+  border-radius: 50%;
+
+  background: var(--whatsapp);
+  color: #fff;
+
+  fill: #fff;
+
+  object-fit: contain;
+
+  transition:
+    background var(--transition),
+    transform var(--transition);
 }
+
+.site-header .header-contact:hover {
+  color: var(--whatsapp-dark);
+
+  background: #fff;
+  border-color: rgba(37,168,90,.55);
+
+  box-shadow: 0 5px 18px rgba(37,168,90,.12);
+  transform: translateY(-1px);
+}
+
+.site-header .header-contact:hover svg,
+.site-header .header-contact:hover img {
+  background: var(--whatsapp-dark);
+  transform: scale(1.06);
+}
+
+
+/* ==========================================================
+   6. SÉLECTEUR DE LANGUE
+   ========================================================== */
 
 .syka-language-switcher button {
   min-width: 34px;
@@ -251,7 +320,7 @@ body {
 
 
 /* ==========================================================
-   6. MENU MOBILE — MASQUÉ SUR DESKTOP
+   7. MENU MOBILE — MASQUÉ SUR DESKTOP
    ========================================================== */
 
 .menu-toggle {
@@ -260,56 +329,45 @@ body {
 
 
 /* ==========================================================
-   7. NAVBAR TABLETTES ET MOBILES
+   8. NAVBAR TABLETTES ET MOBILES
    ========================================================== */
 
 @media (max-width: 1100px) {
 
   :root {
-    --header: 104px;
+    --header: 92px;
     --gutter: 26px;
   }
 
   .site-header {
     position: sticky !important;
     top: 0;
-
-    height: var(--header) !important;
-    min-height: var(--header);
-
+    height: var(--header);
     z-index: 1000;
   }
 
   .header-inner {
-    display: flex;
-    align-items: center;
-
-    height: 100% !important;
+    height: 100%;
     min-height: var(--header);
-
     gap: 12px;
   }
 
-  /* Logo plus grand */
+  /* Logo mobile */
 
   .site-header .brand {
-    flex: 0 0 auto;
     margin-right: auto;
   }
 
-  .site-header .brand > img,
-  .site-header .brand.syka-brand-officiel > img {
-    width: 136px !important;
-    max-width: 136px !important;
-
-    height: auto !important;
-    max-height: 82px;
-
-    object-fit: contain;
+  .site-header .brand > img {
+    width: 100px;
+    max-width: 100px;
+    max-height: 65px;
   }
 
-  .header-contact {
-    display: none;
+  /* Contact WhatsApp masqué sur mobile */
+
+  .site-header .header-contact {
+    display: none !important;
   }
 
   /* Bouton menu */
@@ -323,8 +381,8 @@ body {
 
     flex: 0 0 auto;
 
-    min-width: 48px;
-    min-height: 48px;
+    min-width: 46px;
+    min-height: 46px;
 
     padding: 10px;
     margin-left: auto;
@@ -361,8 +419,8 @@ body {
     flex-direction: column;
     justify-content: space-between;
 
-    width: 21px;
-    height: 14px;
+    width: 20px;
+    height: 13px;
   }
 
   .menu-icon span {
@@ -377,14 +435,14 @@ body {
   }
 
   .menu-toggle[aria-expanded="true"] .menu-icon span:first-child {
-    transform: translateY(6.25px) rotate(45deg);
+    transform: translateY(5.75px) rotate(45deg);
   }
 
   .menu-toggle[aria-expanded="true"] .menu-icon span:last-child {
-    transform: translateY(-6.25px) rotate(-45deg);
+    transform: translateY(-5.75px) rotate(-45deg);
   }
 
-  /* Panneau de navigation */
+  /* Panneau mobile */
 
   .primary-nav {
     display: none !important;
@@ -400,7 +458,7 @@ body {
     max-width: none;
 
     margin: 0;
-    padding: 18px var(--gutter) 26px;
+    padding: 17px var(--gutter) 25px;
 
     flex-direction: column;
     align-items: stretch;
@@ -424,16 +482,17 @@ body {
   .primary-nav a {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
 
     width: 100%;
-    min-height: 54px;
+    min-height: 52px;
 
     padding: 12px 2px;
 
     border-bottom: 1px solid var(--hairline);
 
     color: var(--ink);
-    font-family: var(--serif, Georgia, serif);
+    font-family: Georgia, serif;
 
     font-size: 21px !important;
     font-weight: 400;
@@ -453,12 +512,13 @@ body {
   .primary-nav a:hover {
     color: var(--copper);
     padding-left: 7px;
+    transform: none;
   }
 }
 
 
 /* ==========================================================
-   8. ANIMATION MENU
+   9. ANIMATION MENU
    ========================================================== */
 
 @keyframes syka-menu-in {
@@ -475,7 +535,7 @@ body {
 
 
 /* ==========================================================
-   9. BOUTONS ET INTERACTIONS
+   10. BOUTONS ET INTERACTIONS
    ========================================================== */
 
 .button {
@@ -511,7 +571,7 @@ body {
 
 
 /* ==========================================================
-   10. GAMMES ET CARTES
+   11. GAMMES ET CARTES
    ========================================================== */
 
 .range-card,
@@ -551,7 +611,7 @@ body {
 
 
 /* ==========================================================
-   11. COLLECTIONS ET PHOTOGRAPHIES
+   12. COLLECTIONS ET PHOTOGRAPHIES
    ========================================================== */
 
 .collection-montage {
@@ -578,7 +638,7 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   12. HERO ET SECTIONS ÉDITORIALES
+   13. HERO ET SECTIONS ÉDITORIALES
    ========================================================== */
 
 .hero {
@@ -613,7 +673,7 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   13. FOOTER ET CONTACT FLOTTANT
+   14. FOOTER ET CONTACT FLOTTANT
    ========================================================== */
 
 .site-footer {
@@ -647,13 +707,13 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   14. TABLETTES
+   15. TABLETTES
    ========================================================== */
 
 @media (min-width: 801px) and (max-width: 1100px) {
 
   :root {
-    --header: 104px;
+    --header: 92px;
     --gutter: 32px;
   }
 
@@ -672,27 +732,14 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   15. MOBILES
+   16. MOBILES
    ========================================================== */
 
 @media (max-width: 800px) {
 
   :root {
-    --header: 104px;
+    --header: 92px;
     --gutter: 23px;
-  }
-
-  .site-header,
-  .header-inner {
-    height: var(--header) !important;
-    min-height: var(--header);
-  }
-
-  .site-header .brand > img,
-  .site-header .brand.syka-brand-officiel > img {
-    width: 128px !important;
-    max-width: 128px !important;
-    max-height: 78px;
   }
 
   .section {
@@ -745,32 +792,25 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   16. PETITS MOBILES
+   17. PETITS MOBILES
    ========================================================== */
 
 @media (max-width: 480px) {
 
   :root {
-    --header: 98px;
+    --header: 88px;
     --gutter: 20px;
   }
 
-  .site-header,
-  .header-inner {
-    height: var(--header) !important;
-    min-height: var(--header);
-  }
-
-  .site-header .brand > img,
-  .site-header .brand.syka-brand-officiel > img {
-    width: 120px !important;
-    max-width: 120px !important;
-    max-height: 74px;
+  .site-header .brand > img {
+    width: 94px;
+    max-width: 94px;
+    max-height: 60px;
   }
 
   .menu-toggle {
-    min-width: 46px;
-    min-height: 46px;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .menu-label {
@@ -778,12 +818,12 @@ img.syka-photo-recadrage-source {
   }
 
   .primary-nav {
-    padding: 15px 20px 23px;
+    padding-inline: 20px;
   }
 
   .primary-nav a {
     font-size: 20px !important;
-    min-height: 50px;
+    min-height: 49px;
   }
 
   .section {
@@ -805,27 +845,20 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   17. TRÈS PETITS MOBILES
+   18. TRÈS PETITS MOBILES
    ========================================================== */
 
 @media (max-width: 360px) {
 
   :root {
-    --header: 94px;
+    --header: 84px;
     --gutter: 16px;
   }
 
-  .site-header,
-  .header-inner {
-    height: var(--header) !important;
-    min-height: var(--header);
-  }
-
-  .site-header .brand > img,
-  .site-header .brand.syka-brand-officiel > img {
-    width: 112px !important;
-    max-width: 112px !important;
-    max-height: 70px;
+  .site-header .brand > img {
+    width: 88px;
+    max-width: 88px;
+    max-height: 56px;
   }
 
   .primary-nav {
@@ -837,15 +870,15 @@ img.syka-photo-recadrage-source {
   }
 
   .menu-toggle {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 42px;
+    min-height: 42px;
     padding: 8px;
   }
 }
 
 
 /* ==========================================================
-   18. ACCESSIBILITÉ
+   19. ACCESSIBILITÉ
    ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
