@@ -859,3 +859,83 @@ img.syka-photo-recadrage-source {
     transition-duration: .01ms !important;
   }
 }
+
+/* ==========================================================
+   CORRECTIF LOGO SYKA — PRIORITÉ À LA LISIBILITÉ
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+  :root {
+    --header: 100px;
+  }
+
+  .site-header,
+  .header-inner {
+    height: 100px !important;
+    min-height: 100px !important;
+  }
+
+  .site-header .brand.syka-brand-officiel {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .site-header .brand.syka-brand-officiel > img {
+    display: block !important;
+    width: 125px !important;
+    max-width: 125px !important;
+    height: auto !important;
+    max-height: 72px !important;
+    object-fit: contain;
+  }
+
+  .menu-toggle {
+    flex-shrink: 0;
+  }
+
+  .primary-nav {
+    top: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  :root {
+    --header: 96px;
+  }
+
+  .site-header,
+  .header-inner {
+    height: 96px !important;
+    min-height: 96px !important;
+  }
+
+  .site-header .brand.syka-brand-officiel > img {
+    width: 118px !important;
+    max-width: 118px !important;
+    max-height: 68px !important;
+  }
+}
+
+@media (max-width: 360px) {
+
+  :root {
+    --header: 92px;
+  }
+
+  .site-header,
+  .header-inner {
+    height: 92px !important;
+    min-height: 92px !important;
+  }
+
+  .site-header .brand.syka-brand-officiel > img {
+    width: 108px !important;
+    max-width: 108px !important;
+    max-height: 64px !important;
+  }
+}
+
