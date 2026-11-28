@@ -20,7 +20,7 @@
 
 :root {
   /* Dimensions */
-  --header: 80px;
+  --header: 96px;
   --gutter: clamp(22px, 5vw, 76px);
 
   /* Palette */
@@ -107,6 +107,8 @@ body.menu-open {
   margin-bottom: clamp(40px, 5vw, 70px);
 }
 
+/* Aucune couleur imposée ici : chaque titre garde la couleur
+   prévue par styles.css (claire sur les images, foncée sur le papier) */
 .section-title,
 .hero h1,
 .range-card h3,
@@ -114,7 +116,6 @@ body.menu-open {
 .material-card h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  color: var(--ink);
 }
 
 .section-title {
@@ -126,8 +127,8 @@ body.menu-open {
 .section-title em,
 .hero h1 em {
   font-style: italic;
-  font-weight: 300;
-  color: var(--copper-dark);
+  font-weight: 400;
+  color: inherit;
 }
 
 .section-kicker {
@@ -140,16 +141,16 @@ body.menu-open {
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: var(--tracking-kicker);
-  color: var(--copper-dark);
 }
 
-/* Filet cuivre décoratif */
+/* Filet décoratif : prend la couleur du texte, donc reste visible
+   sur fond clair comme sur fond image */
 .section-kicker::after {
   content: "";
   width: 40px;
   height: 1px;
-  background: var(--copper);
-  opacity: .7;
+  background: currentColor;
+  opacity: .6;
 }
 
 .range-card h3,
@@ -222,9 +223,10 @@ p {
 .site-header .brand > img {
   display: block;
 
-  width: 100px;
+  width: clamp(140px, 11vw, 170px) !important;
+  max-width: none !important;
   height: auto;
-  max-height: 54px;
+  max-height: 78px !important;
 
   object-fit: contain;
 }
@@ -493,10 +495,20 @@ img.syka-photo-recadrage-source {
 }
 
 .hero h1 {
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.02;
   letter-spacing: -.015em;
   text-wrap: balance;
+}
+
+/* Lisibilité des textes posés sur une photo :
+   ombre très diffuse, invisible à l'œil mais qui détache le texte */
+.hero h1,
+.hero p,
+.hero .section-kicker {
+  text-shadow:
+    0 1px 2px rgba(20, 12, 6, .25),
+    0 4px 28px rgba(20, 12, 6, .35);
 }
 
 .hero .button {
@@ -579,11 +591,6 @@ img.syka-photo-recadrage-source {
     transform: scale(1.04);
   }
 
-  .range-card:hover h3,
-  .collection-card:hover h3 {
-    color: var(--copper-dark);
-  }
-
   .collection-montage figure:hover img {
     transform: scale(1.03);
   }
@@ -611,7 +618,7 @@ img.syka-photo-recadrage-source {
 @media (max-width: 1100px) {
 
   :root {
-    --header: 74px;
+    --header: 82px;
     --gutter: 28px;
   }
 
@@ -624,8 +631,8 @@ img.syka-photo-recadrage-source {
   }
 
   .site-header .brand > img {
-    width: 92px;
-    max-height: 50px;
+    width: 122px !important;
+    max-height: 64px !important;
   }
 
   .site-header .header-contact {
@@ -902,13 +909,13 @@ img.syka-photo-recadrage-source {
 @media (max-width: 480px) {
 
   :root {
-    --header: 68px;
+    --header: 76px;
     --gutter: 20px;
   }
 
   .site-header .brand > img {
-    width: 84px;
-    max-height: 46px;
+    width: 106px !important;
+    max-height: 58px !important;
   }
 
   .menu-toggle {
@@ -951,13 +958,13 @@ img.syka-photo-recadrage-source {
 @media (max-width: 360px) {
 
   :root {
-    --header: 64px;
+    --header: 70px;
     --gutter: 16px;
   }
 
   .site-header .brand > img {
-    width: 78px;
-    max-height: 42px;
+    width: 94px !important;
+    max-height: 52px !important;
   }
 
   .primary-nav a {
