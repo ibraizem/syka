@@ -280,10 +280,11 @@ body {
 
   border-radius: 50%;
 
-  background: var(--whatsapp);
-  color: #fff;
+  background: var(--bg, #f4efe7);
+  color: inherit;
 
-  fill: #fff;
+  fill: currentColor;
+  filter: none; 
 
   object-fit: contain;
 
