@@ -1,19 +1,20 @@
 
 /* ==========================================================
    SYKA — REFONTE GLOBALE
-   Version consolidée — 28/11/2026
+   Version corrigée — 28/11/2026
 
-   Navbar, typographie, espacements et finitions responsive.
-   À charger après styles.css et syka-identite-images.css.
+   Compatible avec le HTML existant :
+   .site-header .brand > img
+   À charger après les deux CSS existants.
    ========================================================== */
 
 
 /* ==========================================================
-   0. VARIABLES GLOBALES
+   0. VARIABLES
    ========================================================== */
 
 :root {
-  --header: 94px;
+  --header: 96px;
   --gutter: clamp(22px, 5vw, 76px);
 
   --paper: #f4efe7;
@@ -34,7 +35,7 @@
 
 
 /* ==========================================================
-   1. BASE ET COHÉRENCE GRAPHIQUE
+   1. BASE
    ========================================================== */
 
 html {
@@ -78,15 +79,17 @@ body {
 
 
 /* ==========================================================
-   2. NAVBAR — STRUCTURE GÉNÉRALE
+   2. NAVBAR — STRUCTURE
    ========================================================== */
 
 .site-header {
   position: sticky !important;
   top: 0;
   z-index: 1000;
+
   width: 100%;
   height: var(--header);
+  min-height: var(--header);
 
   background: rgba(244,239,231,.97);
   border-bottom: 1px solid var(--hairline);
@@ -105,54 +108,62 @@ body {
   height: 100%;
   min-width: 0;
 
-  gap: clamp(12px, 2vw, 30px);
+  gap: clamp(12px, 2vw, 28px);
 }
 
 
 /* ==========================================================
-   3. LOGO
+   3. LOGO — CORRECTION DU SÉLECTEUR
+   Important : fonctionne avec class="brand" seul.
    ========================================================== */
 
 .site-header .brand {
-  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
+
+  flex: 0 0 auto;
+  min-width: 0;
+
   margin: 0;
   padding: 0;
 }
 
-.site-header .brand.syka-brand-officiel {
-  flex: 0 0 auto;
-}
+/* Logo, avec ou sans la classe syka-brand-officiel */
 
+.site-header .brand > img,
 .site-header .brand.syka-brand-officiel > img {
-  display: block;
-  width: 105px;
-  max-width: 105px;
-  max-height: 52px;
-  height: auto;
+  display: block !important;
+
+  width: 112px !important;
+  max-width: 112px !important;
+
+  height: auto !important;
+  max-height: 68px;
+
   object-fit: contain;
+  object-position: center;
 }
 
-.site-header .brand.syka-brand-officiel > span {
+.site-header .brand > span {
   display: none;
 }
 
 
 /* ==========================================================
-   4. NAVBAR — ORDINATEUR
+   4. NAVIGATION DESKTOP
    ========================================================== */
 
 .primary-nav {
   display: flex;
+
   align-items: center;
   justify-content: center;
 
   flex: 1 1 auto;
   min-width: 0;
 
-  gap: clamp(10px, 1.6vw, 23px);
+  gap: clamp(10px, 1.35vw, 23px);
   margin-inline: auto;
 }
 
@@ -167,19 +178,19 @@ body {
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
 
-  /* Taille augmentée */
-  font-size: 14px !important;
+  font-size: clamp(12px, .95vw, 14px);
   font-weight: 500;
-  letter-spacing: .3px;
+  letter-spacing: .25px;
 
   white-space: nowrap;
+
   transition: color var(--transition);
 }
 
 .primary-nav a::after {
   content: "";
-  position: absolute;
 
+  position: absolute;
   left: 0;
   bottom: 5px;
 
@@ -240,7 +251,7 @@ body {
 
 
 /* ==========================================================
-   6. BOUTON MENU MOBILE — MASQUÉ SUR ORDINATEUR
+   6. MENU MOBILE — MASQUÉ SUR DESKTOP
    ========================================================== */
 
 .menu-toggle {
@@ -249,45 +260,53 @@ body {
 
 
 /* ==========================================================
-   7. TABLETTES ET MOBILES
+   7. NAVBAR TABLETTES ET MOBILES
    ========================================================== */
 
 @media (max-width: 1100px) {
 
   :root {
-    --header: 92px;
+    --header: 104px;
     --gutter: 26px;
   }
 
   .site-header {
     position: sticky !important;
     top: 0;
-    height: var(--header);
+
+    height: var(--header) !important;
     min-height: var(--header);
+
     z-index: 1000;
   }
 
   .header-inner {
-    height: 100%;
+    display: flex;
+    align-items: center;
+
+    height: 100% !important;
     min-height: var(--header);
+
     gap: 12px;
   }
 
-  /* Logo */
+  /* Logo plus grand */
 
-  .site-header .brand.syka-brand-officiel {
+  .site-header .brand {
+    flex: 0 0 auto;
     margin-right: auto;
   }
 
+  .site-header .brand > img,
   .site-header .brand.syka-brand-officiel > img {
-    width: 88px;
-    max-width: 88px;
-    max-height: 48px;
-    height: auto;
+    width: 136px !important;
+    max-width: 136px !important;
+
+    height: auto !important;
+    max-height: 82px;
+
     object-fit: contain;
   }
-
-  /* Contact masqué */
 
   .header-contact {
     display: none;
@@ -302,8 +321,10 @@ body {
     justify-content: center;
     gap: 9px;
 
-    min-width: 46px;
-    min-height: 46px;
+    flex: 0 0 auto;
+
+    min-width: 48px;
+    min-height: 48px;
 
     padding: 10px;
     margin-left: auto;
@@ -340,26 +361,27 @@ body {
     flex-direction: column;
     justify-content: space-between;
 
-    width: 20px;
-    height: 13px;
+    width: 21px;
+    height: 14px;
   }
 
   .menu-icon span {
     display: block;
+
     width: 100%;
     height: 1.5px;
+
     background: currentColor;
+
     transition: transform var(--transition);
   }
 
-  /* Animation de l'icône */
-
   .menu-toggle[aria-expanded="true"] .menu-icon span:first-child {
-    transform: translateY(5.75px) rotate(45deg);
+    transform: translateY(6.25px) rotate(45deg);
   }
 
   .menu-toggle[aria-expanded="true"] .menu-icon span:last-child {
-    transform: translateY(-5.75px) rotate(-45deg);
+    transform: translateY(-6.25px) rotate(-45deg);
   }
 
   /* Panneau de navigation */
@@ -378,7 +400,7 @@ body {
     max-width: none;
 
     margin: 0;
-    padding: 17px var(--gutter) 25px;
+    padding: 18px var(--gutter) 26px;
 
     flex-direction: column;
     align-items: stretch;
@@ -398,8 +420,6 @@ body {
     display: flex !important;
     animation: syka-menu-in .22s ease both;
   }
-
-  /* Liens du menu mobile */
 
   .primary-nav a {
     display: flex;
@@ -437,7 +457,9 @@ body {
 }
 
 
-/* Animation du menu */
+/* ==========================================================
+   8. ANIMATION MENU
+   ========================================================== */
 
 @keyframes syka-menu-in {
   from {
@@ -453,7 +475,7 @@ body {
 
 
 /* ==========================================================
-   8. BOUTONS ET INTERACTIONS
+   9. BOUTONS ET INTERACTIONS
    ========================================================== */
 
 .button {
@@ -489,7 +511,7 @@ body {
 
 
 /* ==========================================================
-   9. GAMMES ET CARTES
+   10. GAMMES ET CARTES
    ========================================================== */
 
 .range-card,
@@ -529,7 +551,7 @@ body {
 
 
 /* ==========================================================
-   10. COLLECTIONS ET PHOTOGRAPHIES
+   11. COLLECTIONS ET PHOTOGRAPHIES
    ========================================================== */
 
 .collection-montage {
@@ -549,8 +571,6 @@ body {
   transform: scale(1.035);
 }
 
-/* Conservation des recadrages existants */
-
 img.syka-photo-recadrage-source {
   border: 0 !important;
   box-shadow: none !important;
@@ -558,7 +578,7 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   11. HERO ET SECTIONS ÉDITORIALES
+   12. HERO ET SECTIONS ÉDITORIALES
    ========================================================== */
 
 .hero {
@@ -593,7 +613,7 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   12. FOOTER ET CONTACT FLOTTANT
+   13. FOOTER ET CONTACT FLOTTANT
    ========================================================== */
 
 .site-footer {
@@ -627,22 +647,18 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   13. TABLETTES
+   14. TABLETTES
    ========================================================== */
 
 @media (min-width: 801px) and (max-width: 1100px) {
 
   :root {
-    --header: 92px;
+    --header: 104px;
     --gutter: 32px;
   }
 
   .section {
     padding-block: 70px;
-  }
-
-  .primary-nav a {
-    font-size: 21px !important;
   }
 
   .hero {
@@ -656,30 +672,27 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   14. MOBILES
+   15. MOBILES
    ========================================================== */
 
 @media (max-width: 800px) {
 
   :root {
-    --header: 92px;
+    --header: 104px;
     --gutter: 23px;
   }
 
-  .site-header {
-    height: var(--header);
-    min-height: var(--header);
-  }
-
+  .site-header,
   .header-inner {
-    height: 100%;
+    height: var(--header) !important;
     min-height: var(--header);
   }
 
+  .site-header .brand > img,
   .site-header .brand.syka-brand-officiel > img {
-    width: 86px;
-    max-width: 86px;
-    max-height: 46px;
+    width: 128px !important;
+    max-width: 128px !important;
+    max-height: 78px;
   }
 
   .section {
@@ -732,56 +745,45 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   15. PETITS MOBILES
+   16. PETITS MOBILES
    ========================================================== */
 
 @media (max-width: 480px) {
 
   :root {
-    --header: 88px;
+    --header: 98px;
     --gutter: 20px;
   }
 
-  .site-header {
-    height: var(--header);
-    min-height: var(--header);
-  }
-
+  .site-header,
   .header-inner {
-    height: 100%;
+    height: var(--header) !important;
     min-height: var(--header);
   }
 
-  /* Logo adapté aux petits écrans */
-
+  .site-header .brand > img,
   .site-header .brand.syka-brand-officiel > img {
-    width: 82px;
-    max-width: 82px;
-    max-height: 44px;
-    height: auto;
-    object-fit: contain;
+    width: 120px !important;
+    max-width: 120px !important;
+    max-height: 74px;
   }
-
-  /* Bouton menu */
 
   .menu-toggle {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 46px;
+    min-height: 46px;
   }
 
   .menu-label {
     display: none;
   }
 
-  /* Navigation */
-
   .primary-nav {
-    padding: 14px 20px 22px;
+    padding: 15px 20px 23px;
   }
 
   .primary-nav a {
-    min-height: 50px;
     font-size: 20px !important;
+    min-height: 50px;
   }
 
   .section {
@@ -803,29 +805,27 @@ img.syka-photo-recadrage-source {
 
 
 /* ==========================================================
-   16. TRÈS PETITS ÉCRANS
+   17. TRÈS PETITS MOBILES
    ========================================================== */
 
 @media (max-width: 360px) {
 
   :root {
-    --header: 84px;
+    --header: 94px;
     --gutter: 16px;
   }
 
-  .site-header {
-    height: var(--header);
-    min-height: var(--header);
-  }
-
+  .site-header,
   .header-inner {
+    height: var(--header) !important;
     min-height: var(--header);
   }
 
+  .site-header .brand > img,
   .site-header .brand.syka-brand-officiel > img {
-    width: 78px;
-    max-width: 78px;
-    max-height: 42px;
+    width: 112px !important;
+    max-width: 112px !important;
+    max-height: 70px;
   }
 
   .primary-nav {
@@ -837,19 +837,18 @@ img.syka-photo-recadrage-source {
   }
 
   .menu-toggle {
-    min-width: 42px;
-    min-height: 42px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 8px;
   }
 }
 
 
 /* ==========================================================
-   17. ACCESSIBILITÉ
+   18. ACCESSIBILITÉ
    ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -859,83 +858,3 @@ img.syka-photo-recadrage-source {
     transition-duration: .01ms !important;
   }
 }
-
-/* ==========================================================
-   CORRECTIF LOGO SYKA — PRIORITÉ À LA LISIBILITÉ
-   ========================================================== */
-
-@media (max-width: 1100px) {
-
-  :root {
-    --header: 100px;
-  }
-
-  .site-header,
-  .header-inner {
-    height: 100px !important;
-    min-height: 100px !important;
-  }
-
-  .site-header .brand.syka-brand-officiel {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-  }
-
-  .site-header .brand.syka-brand-officiel > img {
-    display: block !important;
-    width: 125px !important;
-    max-width: 125px !important;
-    height: auto !important;
-    max-height: 72px !important;
-    object-fit: contain;
-  }
-
-  .menu-toggle {
-    flex-shrink: 0;
-  }
-
-  .primary-nav {
-    top: 100% !important;
-  }
-}
-
-@media (max-width: 480px) {
-
-  :root {
-    --header: 96px;
-  }
-
-  .site-header,
-  .header-inner {
-    height: 96px !important;
-    min-height: 96px !important;
-  }
-
-  .site-header .brand.syka-brand-officiel > img {
-    width: 118px !important;
-    max-width: 118px !important;
-    max-height: 68px !important;
-  }
-}
-
-@media (max-width: 360px) {
-
-  :root {
-    --header: 92px;
-  }
-
-  .site-header,
-  .header-inner {
-    height: 92px !important;
-    min-height: 92px !important;
-  }
-
-  .site-header .brand.syka-brand-officiel > img {
-    width: 108px !important;
-    max-width: 108px !important;
-    max-height: 64px !important;
-  }
-}
-
