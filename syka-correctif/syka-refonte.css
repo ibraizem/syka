@@ -287,15 +287,6 @@ body {
   filter: none; 
 }
 
-.site-header .header-contact:hover {
-  color: var(--whatsapp-dark);
-
-  background: #fff;
-  border-color: rgba(37,168,90,.55);
-
-  box-shadow: 0 5px 18px rgba(37,168,90,.12);
-  transform: translateY(-1px);
-}
 
 .site-header .header-contact:hover svg,
 .site-header .header-contact:hover img {
